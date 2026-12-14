@@ -1,0 +1,275 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up fan",
+        "data": {
+          "name": "Name",
+          "fan_type": "Fan type",
+          "fan_entity": "Fan (switch, fan entity or relay)",
+          "stages": "Number of stages (staged fans only)"
+        }
+      },
+      "sensors": {
+        "title": "Sensors",
+        "description": "Only fill in what this fan should use. Humidity rule: room humidity. Dehumidify with outdoor air: all four values. Air quality: CO₂ or VOC sensor. Power: detects whether a fan with its own automatic is running.",
+        "data": {
+          "humidity_sensor": "Room humidity (humidity rule)",
+          "temp_in_sensor": "Indoor temperature (dehumidify)",
+          "humidity_in_sensor": "Indoor humidity (dehumidify)",
+          "temp_out_sensor": "Outdoor temperature (dehumidify)",
+          "humidity_out_sensor": "Outdoor humidity (dehumidify)",
+          "door_sensor": "Window / door (open = off, several allowed)",
+          "air_quality_sensor": "Air quality (CO₂ or VOC)",
+          "power_sensor": "Fan power (W)"
+        }
+      }
+    },
+    "error": {
+      "dehum_incomplete": "For dehumidifying with outdoor air, select all four values."
+    },
+    "abort": {
+      "already_configured": "This fan is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "sensors": {
+        "title": "Sensors",
+        "description": "Only fill in what this fan should use. Humidity rule: room humidity. Dehumidify with outdoor air: all four values. Air quality: CO₂ or VOC sensor. Power: detects whether a fan with its own automatic is running.",
+        "data": {
+          "humidity_sensor": "Room humidity (humidity rule)",
+          "temp_in_sensor": "Indoor temperature (dehumidify)",
+          "humidity_in_sensor": "Indoor humidity (dehumidify)",
+          "temp_out_sensor": "Outdoor temperature (dehumidify)",
+          "humidity_out_sensor": "Outdoor humidity (dehumidify)",
+          "door_sensor": "Window / door (open = off, several allowed)",
+          "air_quality_sensor": "Air quality (CO₂ or VOC)",
+          "power_sensor": "Fan power (W)"
+        }
+      },
+      "init": {
+        "title": "Fan",
+        "menu_options": {
+          "fan": "Fan and sensors",
+          "power": "Calibrate power (live reading)"
+        }
+      },
+      "fan": {
+        "title": "Fan",
+        "data": {
+          "fan_type": "Fan type",
+          "fan_entity": "Fan (switch, fan entity or relay)",
+          "stages": "Number of stages (staged fans only)"
+        }
+      },
+      "power": {
+        "title": "Calibrate power",
+        "description": "Current reading: **{now} W** (relay: {relay}).\n\n1. Let the fan run, choose “Take current value as running” and press Next.\n2. Optional: fan stopped but powered (only its own control draws a little) – “take as idle”.\n3. Choose “Save”.\n\n“Refresh reading” shows the new value. Current threshold: {threshold} W, new threshold: {preview} W (midway between idle and running; without idle value half the running power).",
+        "data": {
+          "running_w": "Power while running",
+          "idle_w": "Idle power (optional)",
+          "action": "What should happen?"
+        }
+      }
+    },
+    "error": {
+      "dehum_incomplete": "For dehumidifying with outdoor air, select all four values.",
+      "running_required": "Please enter the running power.",
+      "idle_too_high": "Idle power must be lower than running power."
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {
+        "simple": "Simple fan (on/off only)",
+        "smart": "Fan with its own automatic (power is switched)",
+        "staged": "Fan with stages"
+      }
+    },
+    "power_action": {
+      "options": {
+        "refresh": "Refresh reading",
+        "take_running": "Take current value as running",
+        "take_idle": "Take current value as idle",
+        "save": "Save"
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "hum_on": {
+        "name": "Switch on from humidity"
+      },
+      "hum_off": {
+        "name": "Normal humidity (off below)"
+      },
+      "hum_after": {
+        "name": "Run-on time"
+      },
+      "hum_exception": {
+        "name": "Quiet-time exception from humidity"
+      },
+      "dehum_diff_on": {
+        "name": "Dehumidify: on from difference"
+      },
+      "dehum_diff_off": {
+        "name": "Dehumidify: off below difference"
+      },
+      "dehum_rh_min": {
+        "name": "Dehumidify: only from indoor humidity"
+      },
+      "dehum_rh_hyst": {
+        "name": "Dehumidify: humidity hysteresis"
+      },
+      "frost_in": {
+        "name": "Frost protection inside"
+      },
+      "frost_out": {
+        "name": "Frost protection outside"
+      },
+      "aq_on": {
+        "name": "Air quality: on from"
+      },
+      "aq_off": {
+        "name": "Air quality: off below"
+      },
+      "aq_very_bad": {
+        "name": "Air quality: very bad from"
+      },
+      "min_run": {
+        "name": "Minimum run time"
+      },
+      "max_run": {
+        "name": "Maximum run time (0 = unlimited)"
+      },
+      "pause": {
+        "name": "Pause after maximum run time"
+      },
+      "exception_minutes": {
+        "name": "Quiet-time exception duration"
+      },
+      "power_threshold": {
+        "name": "Fan running from power"
+      },
+      "power_stop_minutes": {
+        "name": "Delay before switching off after stop"
+      },
+      "fixed_stage": {
+        "name": "Fixed stage"
+      },
+      "hum_stage": {
+        "name": "Stage for humidity"
+      },
+      "dehum_stage": {
+        "name": "Stage for dehumidifying"
+      },
+      "open_delay": {
+        "name": "Delay when window/door open"
+      }
+    },
+    "switch": {
+      "automatik": {
+        "name": "Automatic"
+      },
+      "quiet_enabled": {
+        "name": "Quiet time"
+      },
+      "quiet_exception": {
+        "name": "Allow exception during quiet time"
+      },
+      "power_stop": {
+        "name": "Switch off when fan stops by itself"
+      },
+      "open_off": {
+        "name": "Switch off when window/door open"
+      }
+    },
+    "select": {
+      "stage_mode": {
+        "name": "Stage selection",
+        "state": {
+          "auto": "Automatic by demand",
+          "fixed": "Always fixed stage"
+        }
+      },
+      "quiet_mode": {
+        "name": "Behaviour during quiet time",
+        "state": {
+          "off": "Off",
+          "stage1": "Stage 1 at most"
+        }
+      }
+    },
+    "time": {
+      "quiet_start": {
+        "name": "Quiet time start"
+      },
+      "quiet_end": {
+        "name": "Quiet time end"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "automatik_aus": "Automatic off",
+          "nicht_erreichbar": "Fan unavailable",
+          "kein_bedarf": "No demand",
+          "feuchte": "Running: humidity",
+          "entfeuchten": "Running: dehumidifying",
+          "luftguete": "Running: air quality",
+          "feste_stufe": "Running: fixed stage",
+          "mindestlaufzeit": "Minimum run time",
+          "hoechstlaufzeit": "Maximum run time reached",
+          "pause": "Pause",
+          "ruhezeit": "Quiet time",
+          "ausnahme_ruhezeit": "Quiet-time exception",
+          "ruhezeit_stufe1": "Quiet time (stage 1)",
+          "tuer_offen": "Window/door open",
+          "frost": "Frost protection",
+          "selbst_beendet": "Fan finished by itself",
+          "nach_ausfall_aus": "Switched off after outage"
+        }
+      },
+      "stage": {
+        "name": "Stage"
+      },
+      "ah_in": {
+        "name": "Absolute humidity inside"
+      },
+      "ah_out": {
+        "name": "Absolute humidity outside"
+      },
+      "ah_diff": {
+        "name": "Absolute humidity difference"
+      },
+      "in_t_in": {
+        "name": "Indoor temperature"
+      },
+      "in_rh_in": {
+        "name": "Indoor humidity"
+      },
+      "in_t_out": {
+        "name": "Outdoor temperature"
+      },
+      "in_rh_out": {
+        "name": "Outdoor humidity"
+      },
+      "in_rh": {
+        "name": "Room humidity"
+      },
+      "in_aq": {
+        "name": "Air quality"
+      },
+      "in_power": {
+        "name": "Fan power"
+      }
+    },
+    "binary_sensor": {
+      "demand": {
+        "name": "Demand"
+      }
+    }
+  }
+}

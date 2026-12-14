@@ -1,0 +1,275 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Lüfter einrichten",
+        "data": {
+          "name": "Name",
+          "fan_type": "Art des Lüfters",
+          "fan_entity": "Lüfter (Schalter, Lüfter-Entität oder Relais)",
+          "stages": "Anzahl Stufen (nur Stufen-Lüfter)"
+        }
+      },
+      "sensors": {
+        "title": "Sensoren",
+        "description": "Nur ausfüllen, was dieser Lüfter nutzen soll. Feuchte-Regel: Luftfeuchte im Raum. Entfeuchten mit Außenluft: alle vier Werte innen/außen. Luftgüte: CO₂- oder VOC-Sensor. Leistung: erkennt, ob ein Lüfter mit eigener Automatik gerade läuft.",
+        "data": {
+          "humidity_sensor": "Luftfeuchte im Raum (Feuchte-Regel)",
+          "temp_in_sensor": "Temperatur innen (Entfeuchten)",
+          "humidity_in_sensor": "Luftfeuchte innen (Entfeuchten)",
+          "temp_out_sensor": "Temperatur außen (Entfeuchten)",
+          "humidity_out_sensor": "Luftfeuchte außen (Entfeuchten)",
+          "door_sensor": "Fenster / Tür (offen = aus, mehrere möglich)",
+          "air_quality_sensor": "Luftgüte (CO₂ oder VOC)",
+          "power_sensor": "Leistung des Lüfters (W)"
+        }
+      }
+    },
+    "error": {
+      "dehum_incomplete": "Für Entfeuchten mit Außenluft bitte alle vier Werte (Temperatur und Feuchte innen und außen) wählen."
+    },
+    "abort": {
+      "already_configured": "Dieser Lüfter ist schon eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "sensors": {
+        "title": "Sensoren",
+        "description": "Nur ausfüllen, was dieser Lüfter nutzen soll. Feuchte-Regel: Luftfeuchte im Raum. Entfeuchten mit Außenluft: alle vier Werte innen/außen. Luftgüte: CO₂- oder VOC-Sensor. Leistung: erkennt, ob ein Lüfter mit eigener Automatik gerade läuft.",
+        "data": {
+          "humidity_sensor": "Luftfeuchte im Raum (Feuchte-Regel)",
+          "temp_in_sensor": "Temperatur innen (Entfeuchten)",
+          "humidity_in_sensor": "Luftfeuchte innen (Entfeuchten)",
+          "temp_out_sensor": "Temperatur außen (Entfeuchten)",
+          "humidity_out_sensor": "Luftfeuchte außen (Entfeuchten)",
+          "door_sensor": "Fenster / Tür (offen = aus, mehrere möglich)",
+          "air_quality_sensor": "Luftgüte (CO₂ oder VOC)",
+          "power_sensor": "Leistung des Lüfters (W)"
+        }
+      },
+      "init": {
+        "title": "Lüfter",
+        "menu_options": {
+          "fan": "Lüfter und Sensoren",
+          "power": "Leistung einmessen (Live-Messwert)"
+        }
+      },
+      "fan": {
+        "title": "Lüfter",
+        "data": {
+          "fan_type": "Art des Lüfters",
+          "fan_entity": "Lüfter (Schalter, Lüfter-Entität oder Relais)",
+          "stages": "Anzahl Stufen (nur Stufen-Lüfter)"
+        }
+      },
+      "power": {
+        "title": "Leistung einmessen",
+        "description": "Aktueller Messwert: **{now} W** (Relais: {relay}).\n\n1. Lüfter laufen lassen, „Aktuellen Wert als ‚Lüfter läuft‘ übernehmen“ wählen und Weiter drücken.\n2. Optional: Lüfter steht, hat aber Strom (nur die eigene Steuerung braucht etwas) – „als ‚Stillstand‘ übernehmen“.\n3. „Speichern“ wählen.\n\n„Messwert aktualisieren“ zeigt den neuen Wert. Bisherige Schwelle: {threshold} W, neue Schwelle: {preview} W (Mitte zwischen Stillstand und Lauf, ohne Stillstand-Wert die halbe Laufleistung).",
+        "data": {
+          "running_w": "Leistung, wenn der Lüfter läuft",
+          "idle_w": "Leistung im Stillstand (optional)",
+          "action": "Was soll passieren?"
+        }
+      }
+    },
+    "error": {
+      "dehum_incomplete": "Für Entfeuchten mit Außenluft bitte alle vier Werte (Temperatur und Feuchte innen und außen) wählen.",
+      "running_required": "Bitte den Messwert für den laufenden Lüfter angeben.",
+      "idle_too_high": "Der Stillstand-Wert muss kleiner sein als der Lauf-Wert."
+    }
+  },
+  "selector": {
+    "fan_type": {
+      "options": {
+        "simple": "Einfacher Lüfter (nur Ein/Aus)",
+        "smart": "Lüfter mit eigener Automatik (Strom wird geschaltet)",
+        "staged": "Lüfter mit Stufen"
+      }
+    },
+    "power_action": {
+      "options": {
+        "refresh": "Messwert aktualisieren",
+        "take_running": "Aktuellen Wert als „Lüfter läuft“ übernehmen",
+        "take_idle": "Aktuellen Wert als „Stillstand“ übernehmen",
+        "save": "Speichern"
+      }
+    }
+  },
+  "entity": {
+    "number": {
+      "hum_on": {
+        "name": "Einschalten ab Luftfeuchte"
+      },
+      "hum_off": {
+        "name": "Normale Luftfeuchte (aus darunter)"
+      },
+      "hum_after": {
+        "name": "Nachlaufzeit"
+      },
+      "hum_exception": {
+        "name": "Ausnahme Ruhezeit ab Luftfeuchte"
+      },
+      "dehum_diff_on": {
+        "name": "Entfeuchten: Einschalten ab Differenz"
+      },
+      "dehum_diff_off": {
+        "name": "Entfeuchten: Ausschalten unter Differenz"
+      },
+      "dehum_rh_min": {
+        "name": "Entfeuchten: nur ab Feuchte innen"
+      },
+      "dehum_rh_hyst": {
+        "name": "Entfeuchten: Hysterese Feuchte"
+      },
+      "frost_in": {
+        "name": "Frostschutz innen"
+      },
+      "frost_out": {
+        "name": "Frostschutz außen"
+      },
+      "aq_on": {
+        "name": "Luftgüte: Einschalten ab"
+      },
+      "aq_off": {
+        "name": "Luftgüte: Ausschalten unter"
+      },
+      "aq_very_bad": {
+        "name": "Luftgüte: sehr schlecht ab"
+      },
+      "min_run": {
+        "name": "Mindestlaufzeit"
+      },
+      "max_run": {
+        "name": "Höchstlaufzeit (0 = unbegrenzt)"
+      },
+      "pause": {
+        "name": "Pause nach Höchstlaufzeit"
+      },
+      "exception_minutes": {
+        "name": "Dauer der Ausnahme in der Ruhezeit"
+      },
+      "power_threshold": {
+        "name": "Lüfter läuft ab Leistung"
+      },
+      "power_stop_minutes": {
+        "name": "Wartezeit bis Abschalten nach Stopp"
+      },
+      "fixed_stage": {
+        "name": "Feste Stufe"
+      },
+      "hum_stage": {
+        "name": "Stufe bei Feuchte"
+      },
+      "dehum_stage": {
+        "name": "Stufe beim Entfeuchten"
+      },
+      "open_delay": {
+        "name": "Verzögerung bei offenem Fenster/Tür"
+      }
+    },
+    "switch": {
+      "automatik": {
+        "name": "Automatik"
+      },
+      "quiet_enabled": {
+        "name": "Ruhezeit"
+      },
+      "quiet_exception": {
+        "name": "Ausnahme in der Ruhezeit erlauben"
+      },
+      "power_stop": {
+        "name": "Ausschalten, wenn Lüfter selbst stoppt"
+      },
+      "open_off": {
+        "name": "Bei offenem Fenster/Tür ausschalten"
+      }
+    },
+    "select": {
+      "stage_mode": {
+        "name": "Stufenwahl",
+        "state": {
+          "auto": "Automatisch nach Bedarf",
+          "fixed": "Immer feste Stufe"
+        }
+      },
+      "quiet_mode": {
+        "name": "Verhalten in der Ruhezeit",
+        "state": {
+          "off": "Aus",
+          "stage1": "Höchstens Stufe 1"
+        }
+      }
+    },
+    "time": {
+      "quiet_start": {
+        "name": "Ruhezeit Beginn"
+      },
+      "quiet_end": {
+        "name": "Ruhezeit Ende"
+      }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "automatik_aus": "Automatik aus",
+          "nicht_erreichbar": "Lüfter nicht erreichbar",
+          "kein_bedarf": "Kein Bedarf",
+          "feuchte": "Lüftet: Feuchte",
+          "entfeuchten": "Lüftet: Entfeuchten",
+          "luftguete": "Lüftet: Luftgüte",
+          "feste_stufe": "Lüftet: feste Stufe",
+          "mindestlaufzeit": "Mindestlaufzeit",
+          "hoechstlaufzeit": "Höchstlaufzeit erreicht",
+          "pause": "Pause",
+          "ruhezeit": "Ruhezeit",
+          "ausnahme_ruhezeit": "Ausnahme in der Ruhezeit",
+          "ruhezeit_stufe1": "Ruhezeit (Stufe 1)",
+          "tuer_offen": "Fenster/Tür offen",
+          "frost": "Frostschutz",
+          "selbst_beendet": "Lüfter hat selbst beendet",
+          "nach_ausfall_aus": "Nach Ausfall ausgeschaltet"
+        }
+      },
+      "stage": {
+        "name": "Stufe"
+      },
+      "ah_in": {
+        "name": "Absolute Feuchte innen"
+      },
+      "ah_out": {
+        "name": "Absolute Feuchte außen"
+      },
+      "ah_diff": {
+        "name": "Differenz absolute Feuchte"
+      },
+      "in_t_in": {
+        "name": "Temperatur innen"
+      },
+      "in_rh_in": {
+        "name": "Luftfeuchte innen"
+      },
+      "in_t_out": {
+        "name": "Temperatur außen"
+      },
+      "in_rh_out": {
+        "name": "Luftfeuchte außen"
+      },
+      "in_rh": {
+        "name": "Luftfeuchte im Raum"
+      },
+      "in_aq": {
+        "name": "Luftgüte"
+      },
+      "in_power": {
+        "name": "Leistung Lüfter"
+      }
+    },
+    "binary_sensor": {
+      "demand": {
+        "name": "Bedarf"
+      }
+    }
+  }
+}
